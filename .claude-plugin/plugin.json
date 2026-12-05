@@ -19,6 +19,10 @@
     "productivity"
   ],
   "skills": [
+    "./skills/bean/utriage",
+    "./skills/bean/uspec",
+    "./skills/bean/uimp",
+    "./skills/bean/anything",
     "./skills/engineering/ask-matt",
     "./skills/engineering/diagnosing-bugs",
     "./skills/engineering/grill-with-docs",
