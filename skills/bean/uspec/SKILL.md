@@ -1,5 +1,5 @@
 ---
-# Built by scripts/build-bean-shortcuts.mjs from skills/engineering/to-spec. Change the script, not this file.
+# Built by bean/build.mjs from skills/engineering/to-spec. Change the script, not this file.
 name: uspec
 description: Shortcut for bean:to-spec, posted as an issue comment. Use only when the user runs /bean:uspec followed by a GitHub issue number.
 disable-model-invocation: true

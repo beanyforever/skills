@@ -1,3 +1,5 @@
+<!-- bean:start -->
+
 # bean: a fork of mattpocock/skills
 
 This fork ships [mattpocock/skills](https://github.com/mattpocock/skills) as a Claude Code plugin named `bean`, with four shortcut commands added. Every skill below is typed as `/bean:<name>`. The rest of this page, from the banner down, is upstream's README unchanged.
@@ -8,8 +10,6 @@ This fork ships [mattpocock/skills](https://github.com/mattpocock/skills) as a C
 | `/bean:uspec <n>` | Runs `to-spec` on issue `#<n>` and posts the spec as a comment on that issue |
 | `/bean:uimp <n>` | Runs `implement` on issue `#<n>`, then refreshes the munch indexes |
 | `/bean:anything` | Lists what is left to do before the session is cleared |
-
-The first three are built from the upstream skills by `scripts/build-bean-shortcuts.mjs`, which also holds the wording each shortcut adds. Change a shortcut there, not in `skills/bean/`.
 
 ## Install
 
@@ -31,46 +31,54 @@ Start a new session to pick the commands up.
 
 ## Update
 
-An update has two halves: bring the fork up to date with upstream, then update the installed plugin.
+An update has two halves: the fork takes upstream's new release, then each computer takes the fork's new version.
 
-**1. In a clone of the fork**, with `upstream` pointing at `mattpocock/skills`:
+**The fork updates itself.** Once a day the `Bean sync` workflow runs `bean/sync.sh`, which looks for a newer release tag upstream. When there is one, it makes one commit that holds upstream's files as that release has them, with this fork's own files kept and `bean/build.mjs` applied, and pushes it if the checks pass. `bean/upstream` names the release the fork holds.
 
-```
-git fetch upstream
-git merge upstream/main
-node scripts/build-bean-shortcuts.mjs
-```
-
-- If the merge stops on `.claude-plugin/plugin.json` or `.claude-plugin/marketplace.json`, keep the name `bean` and the four `./skills/bean/` entries, and take upstream's side of everything else. Expect this on most upstream releases: the plugin's name sits next to its version number.
-- The script copies upstream's new wording into the shortcuts. If it prints `Built: ...`, commit what it changed. If it prints `Shortcuts are up to date.`, there is nothing to commit.
-
-Then push:
+If the workflow fails, GitHub sends an email and the fork stays as it was. The usual cause is that upstream renamed or removed `triage`, `to-spec` or `implement`, which the shortcuts are built from: correct the `source` paths in `bean/build.mjs`. To run the same update by hand, in a clone of the fork:
 
 ```
+bean/sync.sh
 git push
 ```
 
-**2. On each computer that has the plugin:**
+**Each computer updates when the version number moves**, which every upstream release does. To have Claude Code do it by itself, run `/plugin` in a session, open the Marketplaces tab, select `bean` and turn auto-update on. To do it by hand:
 
 ```
 claude plugin marketplace update bean
 claude plugin update bean@bean
 ```
 
-Start a new session afterwards. If `update` reports nothing new although the fork changed, the version number in `plugin.json` did not move; uninstall and install again:
+Start a new session afterwards.
+
+## Change the fork
+
+Everything that differs from upstream is in `bean/` and is applied by one script. Do not edit `skills/bean/`, the two manifests in `.claude-plugin/` or this section of `README.md` directly: the next update would overwrite the edit.
+
+| To change | Edit |
+| --- | --- |
+| What a shortcut adds to the upstream skill | `bean/build.mjs` |
+| `/bean:anything` | `bean/anything/SKILL.md` |
+| This section | `bean/README-top.md` |
+
+Then build, commit and push:
+
+```
+node bean/build.mjs
+```
+
+A change made here does not move the version number, so `claude plugin update` reports nothing new. Uninstall and install again to pick it up:
 
 ```
 claude plugin uninstall bean@bean
 claude plugin install bean@bean
 ```
 
-To check, without changing anything, whether the shortcuts match the upstream skills they were built from:
-
-```
-node scripts/build-bean-shortcuts.mjs --check
-```
+`node bean/build.mjs --check` reports, without changing anything, whether the built files match their sources.
 
 ---
+
+<!-- bean:end -->
 
 <p>
   <a href="https://www.aihero.dev/s/skills-newsletter">

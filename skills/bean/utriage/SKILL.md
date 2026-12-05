@@ -1,5 +1,5 @@
 ---
-# Built by scripts/build-bean-shortcuts.mjs from skills/engineering/triage. Change the script, not this file.
+# Built by bean/build.mjs from skills/engineering/triage. Change the script, not this file.
 name: utriage
 description: Shortcut for bean:triage. Use only when the user runs /bean:utriage followed by a GitHub issue number.
 disable-model-invocation: true

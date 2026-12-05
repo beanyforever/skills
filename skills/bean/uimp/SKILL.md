@@ -1,5 +1,5 @@
 ---
-# Built by scripts/build-bean-shortcuts.mjs from skills/engineering/implement. Change the script, not this file.
+# Built by bean/build.mjs from skills/engineering/implement. Change the script, not this file.
 name: uimp
 description: Shortcut for bean:implement, then refresh the munch indexes. Use only when the user runs /bean:uimp followed by a GitHub issue number.
 disable-model-invocation: true
