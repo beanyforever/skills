@@ -1,3 +1,77 @@
+# bean: a fork of mattpocock/skills
+
+This fork ships [mattpocock/skills](https://github.com/mattpocock/skills) as a Claude Code plugin named `bean`, with four shortcut commands added. Every skill below is typed as `/bean:<name>`. The rest of this page, from the banner down, is upstream's README unchanged.
+
+| Command | What it does |
+| --- | --- |
+| `/bean:utriage <n>` | Runs `triage` on issue `#<n>` |
+| `/bean:uspec <n>` | Runs `to-spec` on issue `#<n>` and posts the spec as a comment on that issue |
+| `/bean:uimp <n>` | Runs `implement` on issue `#<n>`, then refreshes the munch indexes |
+| `/bean:anything` | Lists what is left to do before the session is cleared |
+
+The first three are built from the upstream skills by `scripts/build-bean-shortcuts.mjs`, which also holds the wording each shortcut adds. Change a shortcut there, not in `skills/bean/`.
+
+## Install
+
+If upstream's plugin is installed, remove it first, so that no skill appears twice. `claude plugin list` shows which copy is installed: `mattpocock-skills@mattpocock` or `mattpocock-skills@claude-plugins-official`.
+
+```
+claude plugin uninstall mattpocock-skills@mattpocock
+claude plugin marketplace remove mattpocock
+```
+
+Then add this fork as a marketplace and install the plugin from it:
+
+```
+claude plugin marketplace add beanyforever/skills
+claude plugin install bean@bean
+```
+
+Start a new session to pick the commands up.
+
+## Update
+
+An update has two halves: bring the fork up to date with upstream, then update the installed plugin.
+
+**1. In a clone of the fork**, with `upstream` pointing at `mattpocock/skills`:
+
+```
+git fetch upstream
+git merge upstream/main
+node scripts/build-bean-shortcuts.mjs
+```
+
+- If the merge stops on `.claude-plugin/plugin.json` or `.claude-plugin/marketplace.json`, keep the name `bean` and the four `./skills/bean/` entries, and take upstream's side of everything else. Expect this on most upstream releases: the plugin's name sits next to its version number.
+- The script copies upstream's new wording into the shortcuts. If it prints `Built: ...`, commit what it changed. If it prints `Shortcuts are up to date.`, there is nothing to commit.
+
+Then push:
+
+```
+git push
+```
+
+**2. On each computer that has the plugin:**
+
+```
+claude plugin marketplace update bean
+claude plugin update bean@bean
+```
+
+Start a new session afterwards. If `update` reports nothing new although the fork changed, the version number in `plugin.json` did not move; uninstall and install again:
+
+```
+claude plugin uninstall bean@bean
+claude plugin install bean@bean
+```
+
+To check, without changing anything, whether the shortcuts match the upstream skills they were built from:
+
+```
+node scripts/build-bean-shortcuts.mjs --check
+```
+
+---
+
 <p>
   <a href="https://www.aihero.dev/s/skills-newsletter">
     <picture>
